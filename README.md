@@ -2,11 +2,13 @@
 
 ### Your Linux Server. Your Desktop. Your Control.
 
-**LiveLinux Standalone** is an open-source, self-hosted Linux server management platform that transforms your Linux server into an interactive web-based desktop environment.
+**LiveLinux Standalone** is a self-hosted Linux server management platform that transforms your Linux server into an interactive, browser-based desktop environment.
 
-Install LiveLinux on your Linux server, open your browser, and access a complete graphical desktop for managing your server — all through a single web interface running on **port `10101`**.
+Install LiveLinux on your Linux server, open your browser, and access a graphical workspace for managing your server — all through a single web interface running on **port `10101`**.
 
 No hosted account required. No complicated infrastructure. Just your own Linux server, accessible through your browser.
+
+LiveLinux brings together Linux server administration tools, file management, terminal access, system monitoring, service management, Docker management, and web server configuration in one web-based Linux desktop.
 
 <p align="center">
   <a href="https://github.com/ibahmman/livelinux/releases/latest">
@@ -24,8 +26,8 @@ No hosted account required. No complicated infrastructure. Just your own Linux s
 </p>
 
 <p align="center">
-  <a href="https://github.com/ibahmman/livelinux/releases/download/v0.4.0/livelinux-standalone-0.4.0.tar.gz">
-    <img src="https://img.shields.io/badge/Download-LiveLinux%20v0.4.0-2ea44f?style=for-the-badge&logo=linux" alt="Download LiveLinux">
+  <a href="https://github.com/ibahmman/livelinux/releases/latest/download/livelinux-standalone-0.4.0.tar.gz">
+    <img src="https://img.shields.io/badge/Download-LiveLinux%20v0.4.0-2ea44f?style=for-the-badge&logo=linux" alt="Download LiveLinux Standalone">
   </a>
 </p>
 
@@ -34,7 +36,7 @@ No hosted account required. No complicated infrastructure. Just your own Linux s
 ## Download
 
 <details>
-<summary><strong>LiveLinux Standalone v0.4.0 (Latest Published Release)</strong></summary>
+<summary><strong>LiveLinux Standalone v0.4.0 — Latest Published Release</strong></summary>
 
 **Version:** `0.4.0`
 
@@ -52,43 +54,64 @@ No hosted account required. No complicated infrastructure. Just your own Linux s
 
 ### Quick Download
 
-Download the latest release directly from your Linux server:
+Download the latest published release directly from your Linux server:
 
 ```bash
 wget https://github.com/ibahmman/livelinux/releases/latest/download/livelinux-standalone-0.4.0.tar.gz
 ```
 
-> Note: The direct version-specific download above is for v0.4.0. For future releases, the package filename must match the asset uploaded to GitHub. The README download command should be updated if the asset filename changes.
+Extract the package:
+
+```bash
+tar -xzf livelinux-standalone-0.4.0.tar.gz
+cd livelinux-standalone-0.4.0
+```
+
+> **Release maintenance:** The README download links and package filename should be updated whenever a new release changes the published asset name.
 
 ---
 
 ## Overview
 
-LiveLinux brings a modern desktop experience to Linux server administration.
+LiveLinux provides a modern, browser-based desktop environment for Linux server administration.
 
-Instead of managing everything through SSH and command-line tools, LiveLinux provides a graphical environment where you can manage files, execute commands, monitor system resources, manage services, configure web servers, and work with Docker containers.
+Traditionally, Linux servers are managed primarily through SSH sessions and command-line tools. LiveLinux adds a graphical web interface that brings essential server management capabilities together in one place.
 
-It is designed to make Linux server management more accessible, efficient, and intuitive while keeping full control in the hands of the server owner.
+With LiveLinux, you can:
 
-**Key highlights:**
+- Browse and manage files on your server.
+- Execute Linux commands through a browser-based terminal.
+- Edit configuration files and source code.
+- Monitor CPU, memory, disk, and system resources.
+- Inspect and manage running processes.
+- Manage Linux system services.
+- Interact with Docker containers.
+- Manage Nginx configurations and related operations.
+- Access server administration tools through a graphical desktop interface.
 
-- Self-hosted and open source.
-- Runs directly on your Linux server.
-- Accessible through a web browser.
-- Provides a graphical desktop interface.
-- Uses the same core application as the hosted LiveLinux service.
-- Works independently without requiring a hosted-service account.
-- Automatically installs and enrolls its local Linux Agent.
-- Lightweight standalone architecture powered by SQLite.
+LiveLinux is designed for users who want a more accessible and centralized way to manage Linux servers without giving up control of their own infrastructure.
+
+### Key Highlights
+
+- **Self-hosted:** Runs on your own Linux server.
+- **Browser-based:** Access your server desktop through a web browser.
+- **Standalone:** Does not require a hosted-service account.
+- **Graphical interface:** Provides a desktop-like workspace for server administration.
+- **Integrated Agent:** Installs and enrolls its local Linux Agent.
+- **Lightweight runtime:** Uses SQLite for standalone deployments.
+- **Optional cloud integration:** Can connect to the main LiveLinux hosted service.
+- **Single-server deployment:** Designed to run without a complex infrastructure stack.
+
+---
 
 ## Features
 
-LiveLinux provides a collection of desktop applications for managing your Linux server.
+LiveLinux includes a collection of web-based applications for Linux server management.
 
 | Application | Description |
 |---|---|
 | **File Manager** | Browse, manage, upload, and edit server files. |
-| **Terminal** | Execute Linux commands directly from the browser. |
+| **Terminal** | Execute Linux commands directly from your browser. |
 | **Code Editor** | Edit configuration files and source code. |
 | **System Monitor** | Monitor CPU, memory, disk, and system resources. |
 | **Process Manager** | Inspect and manage running processes. |
@@ -101,45 +124,41 @@ LiveLinux provides a collection of desktop applications for managing your Linux 
 | **Settings** | Configure the LiveLinux environment. |
 | **Cloud Account** | Optionally connect to the main hosted LiveLinux service. |
 
+---
+
 ## Architecture
 
-LiveLinux Standalone is not a fork of the main LiveLinux application.
+LiveLinux provides a shared application experience across its hosted and standalone editions.
 
-Both editions share the same core source code and application components.
+The standalone edition packages the required components into a deployment designed for a single Linux server.
 
-```text
-LiveLinux
-│
-├── backend/
-│   └── Django / DRF / Channels
-│
-├── pwa-client/
-│   └── React Desktop Interface
-│
-├── backend/agent/dist/
-│   └── Go Linux Agent
-│
-└── standalone/
-    ├── Installer
-    ├── Build & Release
-    ├── Runtime Configuration
-    └── Systemd Services
-```
+Its main components include:
+
+- **Backend:** Django, Django REST Framework, and Django Channels.
+- **Frontend:** React-based Progressive Web App (PWA).
+- **Linux Agent:** Go-based Agent responsible for privileged system operations.
+- **Standalone Installer:** Handles installation, configuration, and service setup.
+- **Runtime Configuration:** Provides standalone-specific settings and services.
+- **Systemd Integration:** Manages application and Agent processes.
 
 ### Standalone Runtime
 
 The standalone edition uses a simplified architecture optimized for single-server deployment.
 
-- **Backend:** Django, Django REST Framework and Django Channels.
-- **Frontend:** React-based Progressive Web App (PWA).
-- **Agent:** Go-based Linux Agent.
-- **Database:** SQLite.
-- **Channel Layer:** In-memory.
-- **Web Server:** Daphne ASGI.
-- **Process Management:** Systemd.
-- **Default Port:** `10101`.
+| Component | Technology |
+|---|---|
+| Backend | Django / Django REST Framework / Django Channels |
+| Frontend | React PWA |
+| Agent | Go |
+| Database | SQLite |
+| Channel Layer | In-memory |
+| ASGI Server | Daphne |
+| Process Management | Systemd |
+| Default Port | `10101` |
 
-Unlike the hosted edition, the standalone version does not require PostgreSQL, Redis, or Celery.
+Unlike the hosted edition, LiveLinux Standalone does not require PostgreSQL, Redis, or Celery.
+
+---
 
 ## Installation
 
@@ -156,10 +175,8 @@ Before installing LiveLinux, make sure your server has:
 
 ### 1. Download LiveLinux
 
-Download the latest published package:
-
 ```bash
-wget https://github.com/ibahmman/livelinux/releases/download/v0.4.0/livelinux-standalone-0.4.0.tar.gz
+wget https://github.com/ibahmman/livelinux/releases/latest/download/livelinux-standalone-0.4.0.tar.gz
 ```
 
 ### 2. Extract the Release
@@ -209,6 +226,8 @@ Optional hosted-service configuration:
 --main-app-url https://client.livelinux.chelseru.ir
 ```
 
+These options are only needed if you want to enable the optional hosted-service integration.
+
 ### 4. Access LiveLinux
 
 Once installation is complete, open your browser:
@@ -227,15 +246,17 @@ If UFW is enabled, allow the LiveLinux port:
 sudo ufw allow 10101/tcp
 ```
 
+---
+
 ## Optional Cloud Account Integration
 
 LiveLinux Standalone can optionally connect to the main hosted LiveLinux service through its built-in **Cloud Account** application.
 
-This feature allows users to sign in or register on the hosted platform without making a hosted account mandatory for local server management.
+This integration allows users to sign in or register on the hosted platform without making a hosted account mandatory for local server management.
 
-The local desktop remains fully functional without cloud connectivity.
+The local desktop and its server management capabilities remain independent of cloud connectivity.
 
-Configuration:
+Optional configuration:
 
 ```bash
 --main-api-url https://api.livelinux.chelseru.ir
@@ -243,6 +264,8 @@ Configuration:
 ```
 
 Cloud Account requests are proxied through the standalone backend, avoiding the need for additional CORS configuration on the hosted API.
+
+---
 
 ## Data & Configuration
 
@@ -278,6 +301,8 @@ Check whether the local service is responding:
 curl http://127.0.0.1:10101/healthz
 ```
 
+---
+
 ## Upgrade
 
 To upgrade LiveLinux:
@@ -294,6 +319,8 @@ The upgrade process updates the application code and Systemd services while pres
 
 The Agent is also re-enrolled during the upgrade.
 
+---
+
 ## Uninstallation
 
 To uninstall LiveLinux while preserving its data:
@@ -309,6 +336,8 @@ sudo bash install.sh --uninstall --purge-data
 ```
 
 **Warning:** The `--purge-data` option permanently deletes the standalone data directory, including the local database and uploaded files.
+
+---
 
 ## Security
 
@@ -338,6 +367,8 @@ SECURE_SSL_REDIRECT=1
 
 Never expose an administrative server interface directly to the public internet without appropriate access controls and transport encryption.
 
+---
+
 ## Project Status
 
 LiveLinux Standalone has undergone local development and functional testing.
@@ -356,46 +387,60 @@ Verified components include:
 
 Some deployment scenarios still require additional real-world verification, including a complete Systemd installation on a production Linux host and browser-based testing of the standalone release.
 
-## Development & Maintenance
+---
 
-LiveLinux is developed and maintained by:
+## Project Information
+
+LiveLinux is developed and maintained by the following contributors:
 
 | Role | Name |
 |---|---|
 | Original Developer | **Chelseru** |
 | Development & Maintenance | **Sobhan Bahman Rashnu** |
 
-**Developer:** Chelseru
+**Official Website:** [https://chelseru.com](https://chelseru.com)
 
-**Maintainer:** Sobhan Bahman Rashnu
+**GitHub Repository:** [https://github.com/ibahmman/livelinux](https://github.com/ibahmman/livelinux)
 
-## Open Source
+This repository provides information about LiveLinux Standalone, published releases, installation instructions, and project updates. It is not the source-code repository for the LiveLinux application.
 
-LiveLinux Standalone is an open-source, self-hosted project.
+For release downloads, visit the [GitHub Releases](https://github.com/ibahmman/livelinux/releases) page.
 
-You can inspect the source code, build your own releases, deploy it on your infrastructure, and contribute to its development.
+For bug reports and feature requests related to this repository or its published releases, use [GitHub Issues](https://github.com/ibahmman/livelinux/issues).
 
-Contributions, bug reports, feature requests, and community feedback are welcome.
+---
 
-## Contributing
+## Frequently Asked Questions
 
-Contributions are welcome!
+### What is LiveLinux?
 
-If you would like to improve LiveLinux:
+LiveLinux is a self-hosted Linux server management platform that provides a graphical desktop environment through a web browser.
 
-1. Fork the repository.
-2. Create a feature branch.
-3. Make your changes.
-4. Test your implementation.
-5. Submit a Pull Request.
+### Is LiveLinux a Linux distribution?
 
-For bug reports and feature requests, please use the GitHub Issues section.
+No. LiveLinux is not an operating system or a Linux distribution. It is a web-based management platform that runs on an existing Linux server.
 
-## License
+### Does LiveLinux require a cloud account?
 
-LiveLinux Standalone is intended to be distributed as an open-source project.
+No. LiveLinux Standalone works independently on your own server. Cloud Account integration is optional.
 
-See the repository's `LICENSE` file for the applicable license and distribution terms.
+### Can I manage Ubuntu Server using LiveLinux?
+
+LiveLinux is designed for Linux server administration and can provide a browser-based graphical management experience on supported Linux distributions, including supported Ubuntu Server environments.
+
+### Do I need PostgreSQL or Redis?
+
+No. The standalone edition uses SQLite and an in-memory channel layer and does not require PostgreSQL, Redis, or Celery.
+
+### How do I download LiveLinux?
+
+You can download the latest published package from the [GitHub Releases page](https://github.com/ibahmman/livelinux/releases).
+
+---
+
+## SEO Keywords
+
+LiveLinux, LiveLinux Standalone, Linux Server Management, Ubuntu Server Management, Web-Based Linux Server Management, Linux Desktop in Browser, Browser-Based Linux Desktop, Web-Based Linux Desktop, Self-Hosted Linux Management, Linux Server Administration, Ubuntu Server Administration, Linux GUI, Linux Web GUI, Remote Linux Management, Linux Server Dashboard, Linux File Manager, Web-Based Terminal, Docker Management, Nginx Management, Self-Hosted Server Management, Chelseru.
 
 ---
 
@@ -406,7 +451,127 @@ See the repository's `LICENSE` file for the applicable license and distribution 
   Developed by <strong>Chelseru</strong><br>
   Maintained by <strong>Sobhan Bahman Rashnu</strong>
   <br><br>
+  <a href="https://chelseru.com">Official Website</a> ·
   <a href="https://github.com/ibahmman/livelinux">GitHub Repository</a> ·
   <a href="https://github.com/ibahmman/livelinux/releases">Releases</a> ·
   <a href="https://github.com/ibahmman/livelinux/issues">Report an Issue</a>
+</p>
+
+---
+
+# معرفی فارسی LiveLinux
+
+### سرور لینوکس شما، دسکتاپ شما، اختیار کامل در دست شما
+
+**LiveLinux Standalone** یک سکوی خودمیزبان برای مدیریت سرورهای لینوکس است که سرور شما را به یک محیط دسکتاپ گرافیکی و تعاملی تبدیل می‌کند که از راه مرورگر در دسترس است.
+
+LiveLinux را روی سرور لینوکس خود نصب کنید، مرورگر را باز کنید و از راه یک رابط گرافیکی، سرورتان را مدیریت کنید. رابط وب LiveLinux به‌صورت پیش‌فرض روی درگاه `10101` اجرا می‌شود.
+
+برای استفاده از نسخه مستقل LiveLinux نیازی به ساخت حساب در سرویس ابری نیست. برنامه روی سرور خودتان اجرا می‌شود و مدیریت سرور در اختیار شما باقی می‌ماند.
+
+## LiveLinux چه کاری انجام می‌دهد؟
+
+مدیریت سرور لینوکس معمولاً از راه SSH و ابزارهای خط فرمان انجام می‌شود. LiveLinux یک محیط گرافیکی تحت وب در اختیار شما می‌گذارد تا ابزارهای پرکاربرد مدیریت سرور را در یک جا داشته باشید.
+
+با LiveLinux می‌توانید:
+
+- فایل‌ها و پوشه‌های سرور را ببینید، بارگذاری کنید و ویرایش کنید.
+- از راه مرورگر دستورهای لینوکس را اجرا کنید.
+- فایل‌های پیکربندی و کدها را ویرایش کنید.
+- وضعیت پردازنده، حافظه و فضای دیسک را زیر نظر بگیرید.
+- پردازه‌های در حال اجرا را بررسی و مدیریت کنید.
+- سرویس‌های لینوکس را مدیریت کنید.
+- با کانتینرها و محیط‌های Docker کار کنید.
+- پیکربندی‌ها و کارهای مرتبط با Nginx را انجام دهید.
+- از ابزارهای گوناگون مدیریت سرور در یک محیط گرافیکی استفاده کنید.
+
+## ویژگی‌های اصلی
+
+| ابزار | کاربرد |
+|---|---|
+| **مدیریت فایل** | دیدن، بارگذاری، ویرایش و مدیریت فایل‌های سرور |
+| **ترمینال** | اجرای دستورهای لینوکس در مرورگر |
+| **ویرایشگر کد** | ویرایش فایل‌های کد و پیکربندی |
+| **پایش سیستم** | بررسی CPU، حافظه، دیسک و منابع سیستم |
+| **مدیریت پردازه‌ها** | بررسی و مدیریت پردازه‌های در حال اجرا |
+| **مدیریت سرویس‌ها** | کنترل سرویس‌های لینوکس |
+| **مدیریت Docker** | کار با کانتینرها و محیط‌های Docker |
+| **مدیریت Nginx** | مدیریت پیکربندی‌ها و کارهای مرتبط با Nginx |
+| **مرکز برنامه‌ها** | دسترسی به ابزارهای مدیریت برنامه |
+| **تنظیمات** | پیکربندی محیط LiveLinux |
+| **حساب ابری** | اتصال اختیاری به سرویس اصلی LiveLinux |
+
+## نسخه مستقل و خودمیزبان
+
+LiveLinux Standalone برای نصب مستقیم روی یک سرور لینوکس طراحی شده است.
+
+این نسخه از SQLite استفاده می‌کند و برای اجرا به PostgreSQL، Redis یا Celery نیاز ندارد. همچنین یک Agent محلی نصب می‌کند تا عملیات موردنیاز روی سیستم‌عامل انجام شوند.
+
+مشخصات اصلی:
+
+- رابط کاربری مبتنی بر React و PWA
+- بک‌اند مبتنی بر Django و Django Channels
+- Agent مبتنی بر Go
+- پایگاه داده SQLite
+- اجرای سرویس‌ها با Systemd
+- دسترسی از راه مرورگر روی درگاه `10101`
+
+## دریافت و نصب
+
+آخرین نسخه منتشرشده در این راهنما:
+
+- نسخه: `0.4.0`
+- برچسب انتشار: `v0.4.0`
+- نام بسته: `livelinux-standalone-0.4.0.tar.gz`
+
+[دریافت LiveLinux Standalone](https://github.com/ibahmman/livelinux/releases/latest/download/livelinux-standalone-0.4.0.tar.gz)
+
+برای نصب:
+
+```bash
+wget https://github.com/ibahmman/livelinux/releases/latest/download/livelinux-standalone-0.4.0.tar.gz
+
+tar -xzf livelinux-standalone-0.4.0.tar.gz
+
+cd livelinux-standalone-0.4.0
+
+sudo bash install.sh
+```
+
+پس از پایان نصب، از راه نشانی زیر وارد محیط LiveLinux شوید:
+
+```text
+http://SERVER_IP:10101
+```
+
+به‌جای `SERVER_IP` نشانی IP سرور خود را قرار دهید.
+
+## اتصال اختیاری به حساب ابری
+
+نسخه مستقل LiveLinux بدون حساب ابری هم کار می‌کند. اگر بخواهید، می‌توانید از راه برنامه Cloud Account آن را به سرویس اصلی LiveLinux متصل کنید.
+
+این اتصال برای مدیریت محلی سرور ضروری نیست و قطع بودن ارتباط با سرویس ابری، نیازهای اصلی مدیریت محلی را از کار نمی‌اندازد.
+
+## توسعه و نگهداری
+
+**توسعه‌دهنده اصلی:** Chelseru
+
+**توسعه و نگهداری:** Sobhan Bahman Rashnu (سبحان بهمن رشنو)
+
+**وب‌سایت رسمی:** [https://chelseru.com](https://chelseru.com)
+
+**مخزن معرفی و انتشار:** [GitHub – LiveLinux](https://github.com/ibahmman/livelinux)
+
+این مخزن برای معرفی محصول، انتشار نسخه‌ها و ارائه راهنمای نصب و استفاده است و سورس‌کد برنامه LiveLinux در آن قرار ندارد.
+
+<p align="center">
+  <strong>LiveLinux</strong><br>
+  سرور لینوکس شما، دسکتاپ شما، اختیار کامل در دست شما
+  <br><br>
+  توسعه‌دهنده اصلی: <strong>Chelseru</strong><br>
+  توسعه و نگهداری: <strong>Sobhan Bahman Rashnu</strong>
+  <br><br>
+  <a href="https://chelseru.com">وب‌سایت رسمی</a> ·
+  <a href="https://github.com/ibahmman/livelinux/releases">دریافت نسخه‌ها</a> ·
+  <a href="https://github.com/ibahmman/livelinux/issues">گزارش مشکل</a>
 </p>
